@@ -89,6 +89,7 @@ I checked the `/images/` location and identified the resulting PHP-named file.
 ```text
 http://<challenge-host>/images/<truncated-filename>.php
 ```
+<img width="804" height="247" alt="image" src="https://github.com/user-attachments/assets/ccd8d98d-692c-40c1-a26c-36bc53e8dc1e" />
 
 ### Step 5 — Confirm command execution
 
@@ -97,6 +98,8 @@ I requested the uploaded file with a harmless working-directory command:
 ```text
 http://<challenge-host>/images/<truncated-filename>.php?cmd=pwd
 ```
+<img width="804" height="247" alt="image" src="https://github.com/user-attachments/assets/8d54d828-0632-41e5-825d-fd9b54c86cab" />
+
 
 Observed output:
 
@@ -113,8 +116,10 @@ For convenience, `scripts/exploit.sh` accepts the shell URL and a command, URL-e
 I listed the web root:
 
 ```text
-ls -la /var/www/html
+?cmd=ls%20-la%20/var/www/html
 ```
+<img width="1442" height="82" alt="image" src="https://github.com/user-attachments/assets/6a2f2b09-5cd0-4ab4-b42b-a208d7d3362e" />
+
 
 The output revealed a flag file. Its exact name is redacted in this public write-up:
 
@@ -164,23 +169,6 @@ To prevent this class of issue:
 7. Disable script execution in upload directories.
 8. Restrict outbound requests to reduce server-side request forgery (SSRF) risks.
 
-## 8. Repository Structure
-
-```text
-F2Up/
-├── F2Up.md
-├── scripts/
-│   ├── create_payload.sh
-│   └── exploit.sh
-└── payloads/
-    └── shell.php
-```
-
-## 9. References
-
-- [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
-- [GNU Wget Manual](https://www.gnu.org/software/wget/manual/wget.html)
-- CyberTalents — F2Up challenge
 
 ---
 
