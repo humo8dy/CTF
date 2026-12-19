@@ -1,17 +1,7 @@
 # Ghosted — Threat Hunting Write-up
 
-This directory contains the Ghosted challenge investigation and its supporting evidence.
+This challenge investigates a suspected compromise through forensic artifacts, Windows event logs, persistence mechanisms, PowerShell activity, and evidence of data exfiltration.
 
-## Documentation
+The detailed investigation, evidence correlation, MITRE ATT&CK mapping, and detection takeaways are documented in the [Ghosted write-up](cybertalents_ghosted_writeup.md).
 
-- [Full investigation and write-up](cybertalents_ghosted_writeup.md)
-
-## Topics covered
-
-- Windows event-log analysis
-- PowerShell Script Block Logging
-- NTFS metadata and deleted-file investigation
-- Scheduled-task persistence
-- Mapping observed behavior to MITRE ATT&CK
-
-The write-up focuses on the evidence chain, interpretation, and detection opportunities. Challenge-specific indicators are documented in the main report.
+> Challenge answers and sensitive values are redacted where appropriate. The analysis and defensive lessons are retained.
