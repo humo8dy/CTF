@@ -240,7 +240,7 @@ I then performed a final check by submitting the complete recovered username wit
 <summary><strong>Spoiler — recovered username (click to reveal)</strong></summary>
 
 ```text
-xxxflag{ld4p_injection_isez}xxx
+xxxflag{xxxxxx_xxxxxxxxx_xxxx}xxx
 ```
 
 </details>
@@ -249,7 +249,7 @@ xxxflag{ld4p_injection_isez}xxx
 <summary><strong>Spoiler — extracted flag (click to reveal)</strong></summary>
 
 ```text
-flag{ld4p_injection_isez}
+flag{xxxxxx_xxxxxxxxx_xxxx}
 ```
 
 </details>
