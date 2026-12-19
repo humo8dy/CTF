@@ -26,7 +26,7 @@ The collection includes web security, binary exploitation, malware reverse engin
 |---|---|---|
 | [Web Security](Cybertalents/Web/README.md) | Web enumeration, application logic flaws, injection, upload handling, and access control | 6 |
 | [Exploitation](Cybertalents/Exploitation/README.md) | Binary exploitation concepts and exploit development | 1 |
-| [Malware Reverse Engineering](Cybertalents/Malware%20Reverse%20Engineering/README.md) | Static analysis, reversing, key recovery, and executable analysis | 10 |
+| [Malware Reverse Engineering](Cybertalents/Malware%20Reverse%20Engineering/README.md) | Static analysis, reversing, key recovery, and executable analysis | 11 |
 | [Digital Forensics](Cybertalents/Digital%20Forensics/README.md) | Artifact analysis, memory/disk investigation, and evidence extraction | 3 |
 | [Threat Hunting](Cybertalents/%20Threat%20Hunting%20/README.md) | Detection engineering, log analysis, and adversary behavior | 2 |
 | [Machines](Cybertalents/Machines/README.md) | Enumeration, initial access, and privilege escalation in lab machines | 3 |
