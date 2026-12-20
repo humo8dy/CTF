@@ -88,7 +88,7 @@ The response included output from the injected command in the profile page. This
 In the challenge, the relevant file output contained a specially formatted entry associated with the flag. The actual flag is deliberately omitted from this document:
 
 ```text
-FLAG{[REDACTED]}
+flag{REDACTED}
 ```
 
 **Final answer:** `[REDACTED — intentionally hidden]`

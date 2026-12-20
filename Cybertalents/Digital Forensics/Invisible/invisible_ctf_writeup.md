@@ -160,5 +160,5 @@ While `extracted_images-001.jpg` is the foreground cover image (`1280x720`), ope
 ## Flag
 
 ```text
-flag{xxxxxx_xxxxxx_xx_xx_xxxxx_xxxxxx}
+flag{REDACTED}
 ```

@@ -72,8 +72,8 @@ for key in range(1, 256):
 
 *Result:* Running the script with **Key 56** successfully decrypted the payload into the plaintext flag:
 
-```text
-flag{xxxxxx_xxxxxx_xx_xx_xxxxx_xxxxxx}
+`[REDACTED]``text
+flag{REDACTED}
 ```
 
 ![Python Script Execution & Flag Discovery](image_9ae19e.png)

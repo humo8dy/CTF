@@ -90,7 +90,7 @@ chmod +x enumerate_profiles.sh
         <p id="profile-email"><redacted>@examble.com</redacted></p>
 ...
 === ID: 3 ===
-        <p id="profile-name">Flag{<REDACTED>}</p>
+        <p id="profile-name">flag{REDACTED}</p>
 --
         <p id="profile-email"><redacted>@examble.com</redacted></p>
 ...

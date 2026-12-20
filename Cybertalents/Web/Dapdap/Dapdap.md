@@ -249,7 +249,7 @@ xxxflag{xxxxxx_xxxxxxxxx_xxxx}xxx
 <summary><strong>Spoiler — extracted flag (click to reveal)</strong></summary>
 
 ```text
-flag{xxxxxx_xxxxxxxxx_xxxx}
+flag{REDACTED}
 ```
 
 </details>
