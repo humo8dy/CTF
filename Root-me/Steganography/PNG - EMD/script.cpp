@@ -1,4 +1,3 @@
-// solve.cpp
 #include <png.h>
 
 #include <algorithm>
