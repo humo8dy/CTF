@@ -20,13 +20,13 @@ The investigation revealed that an adversary gained initial footprint on the wor
 
 | \# | Question | Answer | 
 | ----- | ----- | ----- | 
-| **Q1** | What is the IP address of the attacker (IP)? | `192.168.31.132` | 
-| **Q2** | What is the full path of the file the attacker exfiltrated? | `C:\Users\Immortal_ibr\Desktop\Important docs\secure.txt` | 
-| **Q3** | What is the exact content of the exfiltrated file? | `very_important_piece_of_information` | 
-| **Q4** | What is the full path of the installed backdoor? | `C:\Users\Immortal_ibr\Documents\xxxxxx.exe` | 
-| **Q5** | What is the name of the malicious thing the attacker used for persistence? | `Updater` | 
-| **Q6** | What is the Mitre technique that the attacker used in persistence? | `T1053.005` | 
-| **Q7** | What is the trigger of the scheduled task? | `LogonTrigger` | 
+| **Q1** | Which IP address appears as the attacker's C2 / exfiltration endpoint? | `192.168.31.132` | 
+| **Q2** | What is the full path of the file targeted by the exfiltration command? | `C:\Users\Immortal_ibr\Desktop\Important docs\secure.txt` | 
+| **Q3** | What exact content was recovered from the exfiltrated file's resident data stream? | `very_important_piece_of_information` | 
+| **Q4** | What is the full path of the backdoor executable? | `C:\Users\Immortal_ibr\Documents\xxxxxx.exe` | 
+| **Q5** | What is the name of the scheduled task used for persistence? | `Updater` | 
+| **Q6** | Which MITRE ATT&CK technique ID corresponds to this persistence mechanism? | `T1053.005` | 
+| **Q7** | What trigger is configured for the scheduled task? | `LogonTrigger` | 
 
 ## 3. Forensic Environment & Tools
 
@@ -107,7 +107,7 @@ Reveals an unregistered or non-standard scheduled task XML definition named **`U
 
 * **Persistence Name:** `Updater`
 
-* **MITRE ATT&CK Technique:** `T1053.xxx` (Scheduled Task/Job: Scheduled Task)
+* **MITRE ATT&CK Technique:** `T1053.005` (Scheduled Task/Job: Scheduled Task)
 
 * **Trigger Type:** `LogonTrigger`
 
