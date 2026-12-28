@@ -87,7 +87,7 @@ La ou l'ocean s'aventure si loin au coeur des terres, le Parc naturel regional d
 * **Image Format:** `ch26.png` is an 8-bit grayscale (`GRAY (L)`) image with dimensions `960x607` (`582,720` pixels). Since the width `960` is even, every row divides cleanly into `480` pixel pairs with no leftover pixels.
 * **Extraction Formula:** The standard EMD formula $f(g_1, g_2) = (g_1 + 2g_2) \bmod 5$ produced the exact hidden message.
 * **Encoding Scheme:** Each character is encoded as **3 base-5 digits (MSB-first)**:
-  $$\text{char} = d_0 \cdot 25 + d_1 \cdot 5 + d_2$$
+  \\(\text{char} = d_0 \cdot 25 + d_1 \cdot 5 + d_2\\)
   * This also explains why the French text has no accented characters (`La`, `ocean`, `fierte`): 3 base-5 digits can only represent values from `0` to `124` ($5^3 - 1$).
 * **Total Data Used:** With `892` characters and `3` digits per character, the message uses `2,676` base-5 digits, which equals `5,352` pixels starting from the top-left corner of the image.
 * **Minor Character Glitch:** The decoded text contains `Mor Br\z` instead of `Mor Braz`. In ASCII, `\` is `92` and `a` is `97`—a difference of `5`, meaning the middle base-5 digit was off by `1`. This does not affect the flag at the end of the message.
