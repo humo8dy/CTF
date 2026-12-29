@@ -50,7 +50,7 @@ Next, I needed to find out what command the user was tricked into running.
    ```text
    C:\Users\kill\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\
    ```
-   The folder was not present, which strongly indicated that the victim did not type the command into a PowerShell window directly—instead, they likely used the Windows **Run** dialog (`Win + R`), which is the signature technique of a **ClickFix** attack.
+   The folder was not present, so there was no PSReadLine history to confirm interactive PowerShell input. This absence alone did not identify where the command was entered; the `RunMRU` check below provides direct evidence for a Run-dialog entry.
 2. To verify this, I navigated to `C:\Users\kill\` in FTK Imager and exported **`NTUSER.DAT`** (the user's registry hive).
 3. I opened **Registry Explorer** (located in `Downloads\net9\RegistryExplorer`) and loaded the exported `NTUSER.DAT` file.
 4. I navigated to the `RunMRU` key, which stores the history of commands executed via the Run dialog:
