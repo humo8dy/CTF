@@ -13,35 +13,32 @@ At first glance, opening `ch1.pcap` in a text editor shows that it is **not** a 
 
 ### The Trap: EBCDIC vs. ASCII
 In the trace output, the right-hand column attempts to decode the payload bytes as **EBCDIC** instead of **ASCII**. Because of this:
-* The **Telnet** session on port `23` (starting at Record 53) appears human-readable and exposes credentials (`SFLAN1` / `SF05SAF` in Record 72), which is a decoy since the challenge specifically asks for the **FTP** password.
+* The **Telnet** session on port `23` is a decoy; its credential values are intentionally redacted because the challenge specifically asks for the **FTP** password.
 * The **FTP** control session on port `21` appears as garbled characters in the right-hand column, so we must read the **Hex** bytes directly and decode them as **ASCII**.
 
 ### Following the FTP Stream (Port 21)
-Filtering for traffic between `10.20.144.150:35974` (client) and `10.20.144.151:21` (FTP server):
+Filtering for the FTP control session between the client and server. Credential-bearing endpoint details are omitted.
 
 1. **Record 8 (Client $\rightarrow$ Server)**
-   * **Hex:** `55 53 45 52 20 63 64 74 73 33 35 30 30 0D 0A`
-   * **ASCII:** `USER cdts3500\r\n`
+    - **Hex:** `[REDACTED_CREDENTIAL_BYTES]`
+    - **ASCII:** `USER [REDACTED_PASSWORD]\r\n`
 
 2. **Record 9 (Server $\rightarrow$ Client)**
-   * **Hex:** `33 33 31 20 45 6E 74 65 72 20 70 61 73 73 77 6F 72 64 2E 0D 0A`
-   * **ASCII:** `331 Enter password.\r\n`
+    - **Hex:** `33 33 31 20 45 6E 74 65 72 20 70 61 73 73 77 6F 72 64 2E 0D 0A`
+    - **ASCII:** `331 Enter password.\r\n`
 
 3. **Record 11 (Client $\rightarrow$ Server)**
-   * **Hex:** `50 41 53 53 20 63 64 74 73 33 35 30 30 0D 0A`
-   * **ASCII:** `PASS cdts3500\r\n`
+    - **Hex:** `[REDACTED_CREDENTIAL_BYTES]`
+    - **ASCII:** `PASS [REDACTED_PASSWORD]\r\n`
 
 4. **Record 13 (Server $\rightarrow$ Client)**
-   * **Hex:** `32 33 30 20 43 44 54 53 33 35 30 30 20 6C 6F 67 67 65 64 20 6F 6E 2E 0D 0A`
-   * **ASCII:** `230 CDTS3500 logged on.\r\n`
+    - **Hex:** `[REDACTED_SERVER_RESPONSE_BYTES]`
+    - **ASCII:** `230 [REDACTED_PASSWORD] logged on.\r\n`
 
 ### Quick Verification (Python)
 ```python
 data = {
-    "Record 8": "555345522063647473333530300D0A",
     "Record 9": "33333120456E7465722070617373776F72642E0D0A",
-    "Record 11": "504153532063647473333530300D0A",
-    "Record 13": "323330204344545333353030206C6F67676564206F6E2E0D0A",
 }
 
 for rec, hex_str in data.items():
@@ -51,6 +48,6 @@ for rec, hex_str in data.items():
 ---
 
 ## Flag / Password
-Note that while the server echoes the username in uppercase (`CDTS3500`), the actual password sent by the client in the `PASS` command is lowercase:
+The FTP password was recovered from the client’s `PASS` command. The credential value and corresponding packet bytes are intentionally redacted:
 
-**`cdts3500`**
+**`[REDACTED_PASSWORD]`**
