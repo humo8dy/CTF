@@ -21,7 +21,7 @@ I filtered the capture to the FTP control session and omitted endpoint details t
 
 1. **Record 8 (Client $\rightarrow$ Server)**
     - **Hex:** `[REDACTED_CREDENTIAL_BYTES]`
-    - **ASCII:** `USER [REDACTED_PASSWORD]\r\n`
+    - **ASCII:** `USER [REDACTED_USERNAME]\r\n`
 
 2. **Record 9 (Server $\rightarrow$ Client)**
     - **Hex:** `33 33 31 20 45 6E 74 65 72 20 70 61 73 73 77 6F 72 64 2E 0D 0A`
@@ -33,7 +33,7 @@ I filtered the capture to the FTP control session and omitted endpoint details t
 
 4. **Record 13 (Server $\rightarrow$ Client)**
     - **Hex:** `[REDACTED_SERVER_RESPONSE_BYTES]`
-    - **ASCII:** `230 [REDACTED_PASSWORD] logged on.\r\n`
+    - **ASCII:** `230 [REDACTED_USERNAME] logged on.\r\n`
 
 ### Quick Verification (Python)
 ```python
