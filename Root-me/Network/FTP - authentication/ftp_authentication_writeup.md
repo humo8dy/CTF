@@ -13,11 +13,11 @@ At first glance, opening `ch1.pcap` in a text editor shows that it is **not** a 
 
 ### The Trap: EBCDIC vs. ASCII
 In the trace output, the right-hand column attempts to decode the payload bytes as **EBCDIC** instead of **ASCII**. Because of this:
-* The **Telnet** session on port `23` is a decoy; its credential values are intentionally redacted because the challenge specifically asks for the **FTP** password.
+* The **Telnet** session on port `23` is a decoy. Its credentials are redacted because they are unrelated to the FTP authentication question.
 * The **FTP** control session on port `21` appears as garbled characters in the right-hand column, so we must read the **Hex** bytes directly and decode them as **ASCII**.
 
 ### Following the FTP Stream (Port 21)
-Filtering for the FTP control session between the client and server. Credential-bearing endpoint details are omitted.
+I filtered the capture to the FTP control session and omitted endpoint details that could expose authentication data.
 
 1. **Record 8 (Client $\rightarrow$ Server)**
     - **Hex:** `[REDACTED_CREDENTIAL_BYTES]`
