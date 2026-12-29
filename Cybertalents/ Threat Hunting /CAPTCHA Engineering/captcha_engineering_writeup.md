@@ -18,7 +18,7 @@ In this case, a user was compromised after visiting a deceptive website that tri
 1. I connected to the analysis workstation over **RDP** (`mstsc`) using the provided lab credentials.
 2. I opened Microsoft Edge and navigated to `http://127.0.0.1:5000` to view the six Threat Hunting verification questions.
 3. I launched **Exterro FTK Imager** from the desktop and loaded the triage image:
-   * **File** -> **Add Evidence Item** -> **Image File** -> Selected `Downloads\chall.ad1`.
+   - **File** -> **Add Evidence Item** -> **Image File** -> Selected `Downloads\chall.ad1`.
 
 ---
 
