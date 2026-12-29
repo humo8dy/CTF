@@ -72,7 +72,7 @@ for key in range(1, 256):
 
 *Result:* Running the script with **Key 56** successfully decrypted the payload into the plaintext flag:
 
-`[REDACTED]``text
+```text
 flag{REDACTED}
 ```
 
