@@ -23,14 +23,14 @@ $$
 Because a 256-bit `mask` value was leaked from one peer, we can completely bypass cracking the Wi-Fi passphrase:
 
 1. Recover the secret `rand` value:
-   $$\text{rand} = (\text{scalar}_{\text{own}} - \text{mask}) \bmod q$$
+   \(\text{rand} = (\text{scalar}_{\text{own}} - \text{mask}) \bmod q\)
 2. Recover the Password Element ($PWE$):
-   $$PWE = (-\text{mask}^{-1} \bmod q) \cdot \text{element}_{\text{own}}$$
+   \(PWE = (-\text{mask}^{-1} \bmod q) \cdot \text{element}_{\text{own}}\)
 3. Compute the Shared Secret ($SS$):
-   $$SS = \text{rand} \cdot (\text{scalar}_{\text{peer}} \cdot PWE + \text{element}_{\text{peer}})$$
+   \(SS = \text{rand} \cdot (\text{scalar}_{\text{peer}} \cdot PWE + \text{element}_{\text{peer}})\)
 4. Derive `keyseed`, `KCK`, and `PMK` using the x-coordinate of $SS$ ($K = SS_x$):
-   $$\text{keyseed} = \text{HMAC-SHA256}(\text{salt}, K)$$
-   $$KCK \parallel PMK = \text{KDF-SHA256}\big(\text{keyseed},\ \text{"SAE KCK and PMK"},\ (\text{scalar}_{\text{own}} + \text{scalar}_{\text{peer}}) \bmod q,\ 512\big)$$
+   \(\text{keyseed} = \text{HMAC-SHA256}(\text{salt}, K)\)
+   \(KCK \parallel PMK = \text{KDF-SHA256}\big(\text{keyseed},\ \text{"SAE KCK and PMK"},\ (\text{scalar}_{\text{own}} + \text{scalar}_{\text{peer}}) \bmod q,\ 512\big)\)
    *(Since the capture uses Hunting-and-Pecking with `Status code: 0x0000`, `salt` is 32 zero bytes.)*
 5. Verify `KCK` against both peers' **SAE Confirm** frames (`HMAC-SHA256(KCK, send_confirm || s_a || e_a || s_b || e_b)`).
 6. Derive `PTK` (`KCK`, `KEK`, `TK`) from the `PMK` and the **EAPOL 4-way handshake** (`ANonce`, `SNonce`, `MAC_AP`, `MAC_STA`).
