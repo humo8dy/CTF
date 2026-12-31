@@ -1,4 +1,4 @@
-# CyberTalents - Threat Hunting: "Ghosted" Writeup
+# CyberTalents - Threat Hunting: "Ghosted" Write-up
 
 **Author:** Immortal_ibr
 

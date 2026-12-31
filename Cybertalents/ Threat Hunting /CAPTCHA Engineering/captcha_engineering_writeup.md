@@ -1,4 +1,4 @@
-# CAPTCHA Engineering — Threat Hunting Writeup
+# CAPTCHA Engineering — Threat Hunting Write-up
 
 * **Platform:** CyberTalents
 * **Category:** Threat Hunting / Digital Forensics

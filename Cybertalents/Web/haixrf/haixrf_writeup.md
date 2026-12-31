@@ -1,4 +1,4 @@
-# haixrf — Web Security Challenge Writeup
+# haixrf — Web Security Challenge Write-up
 
 - **Platform:** CyberTalents
 - **Category:** Web Security

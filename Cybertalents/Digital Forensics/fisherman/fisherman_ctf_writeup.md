@@ -1,4 +1,4 @@
-# CyberTalents - Fisherman CTF Writeup
+# CyberTalents - Fisherman CTF Write-up
 
 **Category:** Digital Forensics  
 **Difficulty:** Medium  
