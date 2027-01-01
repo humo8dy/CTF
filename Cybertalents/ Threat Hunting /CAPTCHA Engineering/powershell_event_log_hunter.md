@@ -1,4 +1,6 @@
 # Hunts Windows PowerShell.evtx for suspicious Event ID 400 and 800 entries
+
+```powershell
 $logPath = "$env:USERPROFILE\Desktop\Logs\Windows PowerShell.evtx"
 
 Get-WinEvent -Path $logPath -ErrorAction SilentlyContinue |
@@ -11,3 +13,4 @@ ForEach-Object {
     $_.Message
     "========================================"
 }
+```
